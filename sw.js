@@ -1,9 +1,10 @@
 'use strict';
 /* Changer VERSION à chaque publication : l'application propose alors la mise à jour. */
-const VERSION = '2';
+const VERSION = '3';
 const SHELL = 'portail-app-v' + VERSION;
 const PHOTOS = 'portail-photos-v1';
-const FILES = ['./', 'index.html', 'app.css', 'app.js', 'catalog.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
+const FILES = ['./', 'index.html', 'app.css', 'app.js', 'catalog.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
+  'scan/ui.mjs', 'scan/worker.mjs', 'scan/ort.wasm.min.mjs', 'scan/ort-wasm-simd-threaded.mjs', 'scan/refs.json', 'scan/refs.bin'];
 const MAIN = 'https://skylanderscharacterlist.com/wp-content/uploads/';
 
 self.addEventListener('install', e => e.waitUntil(

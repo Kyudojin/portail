@@ -34,8 +34,9 @@
       <div class="search-row">
         <label class="search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
-          <input id="q" type="search" placeholder="Nom français ou original" aria-label="Rechercher une figurine" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+          <input id="q" type="search" placeholder="Rechercher un nom" aria-label="Rechercher une figurine" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
         </label>
+        <button class="btn-filter btn-scan" id="open-scan" type="button" aria-label="Scanner une figurine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h3.2L9 6h6l1.8 2.5H20v10H4z"/><circle cx="12" cy="13.2" r="3.2"/></svg></button>
         <button class="btn-filter" id="open-filters" type="button">Filtres<span id="filter-count" hidden></span></button>
       </div>
       <div class="segments" id="states" role="group" aria-label="État de collection">
@@ -77,6 +78,7 @@
     <h2>À propos des données</h2>
     <p id="about"></p>
     <p>Photos : <a href="https://skylanderscharacterlist.com" target="_blank" rel="noopener">Skylanders Character List</a>. Compatibilités : la même source, recoupée avec le <a href="https://skylanderswiki.com" target="_blank" rel="noopener">Skylanders Wiki</a>. Application de fan, sans lien avec Activision.</p>
+    <p>Scan : <a href="https://huggingface.co/facebook/dinov2-small" target="_blank" rel="noopener">DINOv2</a> (Meta, licence Apache 2.0) et <a href="https://onnxruntime.ai" target="_blank" rel="noopener">ONNX Runtime</a> (Microsoft, licence MIT). La reconnaissance se fait sur ton appareil : aucune photo n'est envoyée.</p>
   </section>
 </main>
 
@@ -100,6 +102,11 @@
 </dialog>
 
 <dialog id="detail" aria-labelledby="d-name"><div id="detail-body"></div></dialog>
+
+<dialog id="scan" aria-labelledby="scan-title">
+  <div class="sheet-head"><h2 id="scan-title">Scanner une figurine</h2><button type="button" class="close" id="scan-close">Fermer</button></div>
+  <div id="scan-body"></div>
+</dialog>
 
 <dialog id="ask" aria-labelledby="ask-title">
   <div class="sheet-head"><h2 id="ask-title">Importer cette sauvegarde</h2></div>

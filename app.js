@@ -429,6 +429,11 @@ function build() {
   for (const [id, k] of [['f-game', 'game'], ['f-type', 'type'], ['f-var', 'variant'], ['f-compat', 'compat'], ['f-sort', 'sort']]) $(id).onchange = e => { F[k] = e.target.value; render(); $('apply').textContent = 'Voir les résultats (' + list.length + ')'; };
   $('f-limited').onchange = e => { F.limited = e.target.checked; render(); $('apply').textContent = 'Voir les résultats (' + list.length + ')'; };
   for (const id of ['filters', 'detail']) $(id).addEventListener('click', e => { if (e.target === $(id)) $(id).close(); });
+  $('open-scan').onclick = async () => {
+    try { (await import('./scan/ui.mjs')).launch({ get: id => BY_ID.get(id), card }); }
+    catch { toast('Le scan n\'a pas pu s\'ouvrir. Vérifie ta connexion et réessaie.'); }
+  };
+  $('scan-close').onclick = () => $('scan').close();
   document.querySelector('.tabs').onclick = e => { const b = e.target.closest('button'); if (b) setView(b.dataset.view); };
   $('export').onclick = doExport;
   $('import').onclick = () => $('file').click();
