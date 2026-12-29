@@ -404,8 +404,7 @@ function build() {
   }
   GAMES.forEach((g, i) => { $('f-game').add(new Option(g, i)); $('f-compat').add(new Option(g, i)); });
   Object.entries(TYPES).forEach(([k, n]) => $('f-type').add(new Option(n, k)));
-  const nophoto = CAT.filter(x => x.p).length;
-  $('about').textContent = `${CAT.length} objets, dont ${CAT.filter(x => x.v).length} variantes. ${nophoto} pièges à vilain exclusif n'ont pas de vraie photo : leur carte l'indique. Les personnages gardent leur nom d'origine en France ; les noms français des objets, pièges et finitions sont des traductions, pas des noms officiels vérifiés.`;
+  $('about').textContent = `${CAT.length} objets, dont ${CAT.filter(x => x.v).length} variantes. Les personnages gardent leur nom d'origine en France ; les noms français des objets, pièges et finitions sont des traductions, pas des noms officiels vérifiés.`;
 
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-set]');

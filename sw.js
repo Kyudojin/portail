@@ -1,6 +1,6 @@
 'use strict';
 /* Changer VERSION à chaque publication : l'application propose alors la mise à jour. */
-const VERSION = '1';
+const VERSION = '2';
 const SHELL = 'portail-app-v' + VERSION;
 const PHOTOS = 'portail-photos-v1';
 const FILES = ['./', 'index.html', 'app.css', 'app.js', 'catalog.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
