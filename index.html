@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PORTAIL – Collection Skylanders</title>
+<meta name="description" content="Suivi de collection Skylanders">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0a1c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PORTAIL">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="preconnect" href="https://skylanderscharacterlist.com">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<header class="top">
+  <svg class="ring" id="ring" viewBox="0 0 100 100" role="img" aria-label="Progression par élément"></svg>
+  <div class="top-text">
+    <h1>PORTAIL</h1>
+    <p id="progress" aria-live="polite"></p>
+  </div>
+</header>
+
+<main>
+  <section id="view-list">
+    <div class="tools" id="tools">
+      <div class="search-row">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+          <input id="q" type="search" placeholder="Nom français ou original" aria-label="Rechercher une figurine" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        </label>
+        <button class="btn-filter" id="open-filters" type="button">Filtres<span id="filter-count" hidden></span></button>
+      </div>
+      <div class="segments" id="states" role="group" aria-label="État de collection">
+        <button type="button" data-state="all" aria-pressed="true">Tous</button>
+        <button type="button" data-state="owned" aria-pressed="false">Possédés</button>
+        <button type="button" data-state="missing" aria-pressed="false">Non possédés</button>
+      </div>
+      <div class="chips" id="elements" role="group" aria-label="Éléments"></div>
+    </div>
+    <div class="result-line"><span id="count" aria-live="polite"></span><button type="button" id="share-wish" hidden>Partager la liste</button><button type="button" id="reset" hidden>Effacer les filtres</button></div>
+    <div class="grid" id="grid"></div>
+    <div id="sentinel" aria-hidden="true"></div>
+    <div class="empty" id="empty" hidden></div>
+  </section>
+
+  <section id="view-save" hidden>
+    <h2>Sauvegarde</h2>
+    <p id="save-status" class="status"></p>
+    <div class="stack">
+      <button type="button" class="main" id="export">Exporter ma collection</button>
+      <button type="button" id="import">Importer une sauvegarde</button>
+      <button type="button" id="undo" hidden>Annuler le dernier import</button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+    </div>
+    <p>Pour changer de téléphone, exporte le fichier et garde-le dans Fichiers ou iCloud Drive. Sur le nouvel iPhone, ouvre PORTAIL puis importe-le.</p>
+
+    <h2>Photos hors connexion</h2>
+    <p id="photo-status" class="status"></p>
+    <div class="stack"><button type="button" id="dl-photos">Télécharger toutes les photos</button></div>
+    <p>Les photos déjà vues restent disponibles sans Internet. Le téléchargement complet pèse environ 22 Mo.</p>
+
+    <h2 id="install-title">Installer sur l'iPhone</h2>
+    <ol id="install-steps">
+      <li>Ouvre cette page dans Safari.</li>
+      <li>Touche Partager, puis « Sur l'écran d'accueil ».</li>
+      <li>Ouvre PORTAIL depuis sa nouvelle icône avant de cocher tes figurines : Safari et l'application gardent des données séparées.</li>
+    </ol>
+
+    <h2>À propos des données</h2>
+    <p id="about"></p>
+    <p>Photos : <a href="https://skylanderscharacterlist.com" target="_blank" rel="noopener">Skylanders Character List</a>. Compatibilités : la même source, recoupée avec le <a href="https://skylanderswiki.com" target="_blank" rel="noopener">Skylanders Wiki</a>. Application de fan, sans lien avec Activision.</p>
+  </section>
+</main>
+
+<nav class="tabs" aria-label="Navigation">
+  <button type="button" data-view="collection" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Collection</button>
+  <button type="button" data-view="wish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.5H6.2zM9 8V7a3 3 0 0 1 6 0v1"/></svg>À acheter <span id="wish-count"></span></button>
+  <button type="button" data-view="save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m-4-4 4 4 4-4M5 18.5h14"/></svg>Sauvegarde</button>
+</nav>
+
+<dialog id="filters" aria-labelledby="filters-title">
+  <form method="dialog">
+    <div class="sheet-head"><h2 id="filters-title">Filtres</h2><button value="ok" class="close" aria-label="Fermer">Fermer</button></div>
+    <label>Jeu d'origine<select id="f-game"><option value="">Tous les jeux</option></select></label>
+    <label>Type d'objet<select id="f-type"><option value="">Tous les types</option></select></label>
+    <label>Variantes<select id="f-var"><option value="">Avec les variantes</option><option value="only">Variantes seulement</option><option value="no">Sans les variantes</option></select></label>
+    <label>Compatible avec<select id="f-compat"><option value="">Peu importe</option></select></label>
+    <label class="check"><input type="checkbox" id="f-limited"> Inclure la compatibilité limitée</label>
+    <label>Trier par<select id="f-sort"><option value="game">Jeu, puis type</option><option value="name">Nom français</option></select></label>
+    <div class="stack"><button value="ok" class="main" id="apply">Voir les résultats</button><button type="button" id="clear">Tout effacer</button></div>
+  </form>
+</dialog>
+
+<dialog id="detail" aria-labelledby="d-name"><div id="detail-body"></div></dialog>
+
+<dialog id="ask" aria-labelledby="ask-title">
+  <div class="sheet-head"><h2 id="ask-title">Importer cette sauvegarde</h2></div>
+  <p id="ask-text"></p>
+  <div class="stack">
+    <button type="button" class="main" data-mode="merge">Fusionner avec ma collection</button>
+    <button type="button" data-mode="replace">Remplacer ma collection</button>
+    <button type="button" data-mode="">Annuler</button>
+  </div>
+</dialog>
+
+<div id="toast" role="status" hidden><span></span><button type="button" hidden></button></div>
+<noscript><p style="padding:2rem">PORTAIL a besoin de JavaScript pour fonctionner.</p></noscript>
+<script src="catalog.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
